@@ -1,0 +1,70 @@
+<div class="contenedor-secciones">
+    <div class="panel-izquierdo">
+        <div class="orientacion-horizontal">
+            <div class="orientacion-vertical">
+                <label>Id del Empleado</label>
+                <input id="id" type="text" value={{id}} readonly/>
+            </div>
+        </div>
+        <button class="boton-regresar" (click)="regresar()">Regresar al Inicio</button>
+    </div>
+    <div class="panel-derecho">
+        <h1>Datos del Empleado</h1>
+        <form [formGroup]="formEmpleado" (ngSubmit)="actualizarEmpleado()">
+            
+            <div class="orientacion-horizontal">
+                <div class="form-group">
+                    <label for="nombres">Nombres:</label>
+                    <input id="input-form" class="form-control" [class.is-invalid]="formEmpleado.controls['nombres'].invalid && formEmpleado.controls['nombres'].touched" formControlName="nombres"/>
+                    <div *ngIf="formEmpleado.controls['nombres'].invalid && (formEmpleado.controls['nombres'].dirty || formEmpleado.controls['nombres'].touched)"class="invalid-feedback">
+                    Ingresar Nombre(s)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="apellidos">Apellidos:</label>
+                    <input id="input-form" class="form-control" [class.is-invalid]="formEmpleado.controls['apellidos'].invalid && formEmpleado.controls['apellidos'].touched" formControlName="apellidos"/>
+                    <div *ngIf="formEmpleado.controls['apellidos'].invalid && (formEmpleado.controls['apellidos'].dirty || formEmpleado.controls['apellidos'].touched)"class="invalid-feedback">
+                    Ingresar Apellido(s)
+                    </div>
+                </div>
+            </div>
+
+            <div class="orientacion-horizontal">
+                <div class="form-group">
+                    <label for="correo">Correo:</label>
+                    <input id="input-form" class="form-control" [class.is-invalid]="formEmpleado.controls['correo'].invalid && formEmpleado.controls['correo'].touched" formControlName="correo"/>
+                    <div *ngIf="formEmpleado.controls['correo'].invalid && (formEmpleado.controls['correo'].dirty || formEmpleado.controls['correo'].touched)"class="invalid-feedback">
+                    Ingresar Correo
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefono">Teléfono:</label>
+                    <input id="input-form" class="form-control" [class.is-invalid]="formEmpleado.controls['telefono'].invalid && formEmpleado.controls['telefono'].touched" formControlName="telefono"/>
+                    <div *ngIf="formEmpleado.controls['telefono'].invalid && (formEmpleado.controls['telefono'].dirty || formEmpleado.controls['telefono'].touched)"class="invalid-feedback">
+                    Ingresar Teléfono (8 Digitos)
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="direccion">Dirección:</label>
+                <input class="form-control" [class.is-invalid]="formEmpleado.controls['direccion'].invalid && formEmpleado.controls['direccion'].touched" formControlName="direccion"/>
+                <div *ngIf="formEmpleado.controls['direccion'].invalid && (formEmpleado.controls['direccion'].dirty || formEmpleado.controls['direccion'].touched)"class="invalid-feedback">
+                  Ingresa Dirección
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="clave">Clave:</label>
+                <input class="form-control" [class.is-invalid]="formEmpleado.controls['clave'].invalid && formEmpleado.controls['clave'].touched" formControlName="clave"/>
+                <div *ngIf="formEmpleado.controls['clave'].invalid && (formEmpleado.controls['clave'].dirty || formEmpleado.controls['clave'].touched)"class="invalid-feedback">
+                  Ingresa Clave
+                </div>
+            </div>
+
+            <button class="boton-actualizar">Actualizar Información</button>
+        </form>
+    </div>
+</div>

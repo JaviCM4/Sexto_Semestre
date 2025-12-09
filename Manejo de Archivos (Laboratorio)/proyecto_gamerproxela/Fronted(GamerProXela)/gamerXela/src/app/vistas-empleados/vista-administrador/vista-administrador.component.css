@@ -1,0 +1,163 @@
+/* Estilos Secciones */
+.contenedor-secciones {
+  display: flex;
+  min-height: 642px;
+}
+.panel-izquierdo {
+  width: 20%;
+  padding: 30px;
+  text-align: center;
+  border: 2px solid #000;
+  background: url('src/app/imgs/menu_fondo.jpg'); 
+} 
+.panel-derecho {
+  width: 80%;
+  padding: 20px;
+  background-color: #f5f252;
+}
+
+.tabla-sucursales, .tabla-productos, .tabla-clientes, .tabla-clientes-periodo {
+  padding: 30px;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  border: 2px solid #000;
+  background-color: #f4f4f4;
+}
+
+
+/* Estilo de la Tabla */
+.estilo-tabla {
+  width: 100%;
+  text-align: center;
+  border-collapse: collapse;
+}
+.estilo-tabla th, .estilo-tabla td {
+  padding: 12px;
+  font-weight: bold;
+  text-align: center;
+  background-color: #f4f4f4;
+  border: 2px solid #000;
+}
+.estilo-tabla th {
+  background-color: #007bff;
+}
+
+
+/* Estilo de los Inputs */
+.estilo-input {
+  padding: 8px;
+  box-sizing: border-box;
+  border: 1px solid #353434;
+  border-radius: 4px;
+  background-color: aquamarine;
+}
+#codigoProductoInput {
+  width: 60px;
+  text-align: center;
+}
+#nombreProductoInput {
+  width: 500px;
+}
+#nombreProductoInput1 {
+  width: 450px;
+}
+#totalProductoInput {
+  width: 150px;
+  text-align: center;
+}
+#nitClienteInput {
+  width: 60px;
+  text-align: center;
+}
+#nombreClienteInput {
+  width: 250px;
+}
+#montoClienteInput {
+  width: 120px;
+  text-align: center;
+}
+#montoSucursalInput {
+  width: 100px;
+}
+#telefonoSucursalInput {
+  width: 90px;
+}
+#direccionSucursalInput {
+  width: 150px;
+}
+
+
+/* Estilo Botones */
+button {
+  width: 100%;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.50rem;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  border: 2px solid #000;
+  font-family: 'Roboto', sans-serif;
+}
+.boton-opcion {
+  background-color: #2a39be;
+}
+.boton-opcion:hover {
+  background-color: #2469cf;
+}
+.boton-buscar {
+  width: 20%;
+  background-color: #1e920e;
+}
+.boton-buscar:hover {
+  background-color: #146d0c;
+}
+.boton-crear {
+  background-color: #f838e8;
+}
+.boton-crear:hover {
+  background-color: #b6075e;
+}
+.boton-cerrar {
+  background-color: #e41212;
+}
+.boton-cerrar:hover {
+  background-color: #b60707;
+}
+.boton-perfil {
+  background-color: #23ac11;
+}
+.boton-perfil:hover {
+  background-color: #146d0c;
+}
+.boton-detalle {
+  margin-bottom: 0px;
+  background-color: #9e1092;
+}
+.boton-detalle:hover {
+  background-color: #87048b;
+}
+.boton-regresar {
+  margin-top: 15px;
+  width: 25%;
+  background-color: #e91212;
+}
+.boton-regresar:hover {
+  background-color: #b60707;
+}
+
+
+/*-------------------------------------------*/
+.orientacion-horizontal {
+  display: flex;
+  margin-left: -10px;
+  margin-bottom: 20px;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.orientacion-vertical {
+  flex-direction: column;
+  margin-left: 10px;
+}

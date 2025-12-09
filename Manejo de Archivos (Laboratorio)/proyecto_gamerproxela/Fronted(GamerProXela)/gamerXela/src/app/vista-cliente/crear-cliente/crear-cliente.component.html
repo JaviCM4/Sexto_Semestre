@@ -1,0 +1,72 @@
+<div class="contenedor">
+  <div class="login-form">
+    <h1>Crear Cliente</h1><br>
+    <form [formGroup]="form" (ngSubmit)="crearCliente()">
+
+      <div class="form-group">
+        <label for="nit">NIT:</label>
+        <input class="form-control" 
+          [class.is-invalid]="form.controls['nit'].invalid && form.controls['nit'].touched"
+          id="nit" name="nit" formControlName="nit" />
+        <div *ngIf="form.controls['nit'].invalid && (form.controls['nit'].dirty || form.controls['nit'].touched)"class="invalid-feedback">
+          Ingresar Número de Nit
+        </div>
+      </div>
+    
+      <div class="form-group">
+        <label for="nombres">Nombres:</label>
+        <input class="form-control" 
+          [class.is-invalid]="form.controls['nombres'].invalid && form.controls['nombres'].touched"
+          id="nombres" name="nombres" formControlName="nombres" />
+        <div *ngIf="form.controls['nombres'].invalid && (form.controls['nombres'].dirty || form.controls['nombres'].touched)"class="invalid-feedback">
+          Ingresar Nombres
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="apellidos">Apellidos</label>
+        <input class="form-control" 
+          [class.is-invalid]="form.controls['apellidos'].invalid && form.controls['apellidos'].touched"
+          id="apellidos" name="apellidos" formControlName="apellidos" />
+        <div *ngIf="form.controls['apellidos'].invalid && (form.controls['apellidos'].dirty || form.controls['apellidos'].touched)"class="invalid-feedback">
+          Ingresar Apellidos
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="correo">Correo:</label>
+        <input class="form-control" 
+          [class.is-invalid]="form.controls['correo'].invalid && form.controls['correo'].touched"
+          id="correo" name="correo" formControlName="correo" />
+        <div *ngIf="form.controls['correo'].invalid && (form.controls['correo'].dirty || form.controls['correo'].touched)"class="invalid-feedback">
+          Ingresar Correo Electrónico
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="telefono">Telefono:</label>
+        <input class="form-control" 
+          [class.is-invalid]="form.controls['telefono'].invalid && form.controls['telefono'].touched"
+          id="telefono" name="telefono" formControlName="telefono" />
+        <div *ngIf="form.controls['telefono'].invalid && (form.controls['telefono'].dirty || form.controls['telefono'].touched)"class="invalid-feedback">
+          Ingresar Número de Teléfono (8 Digitos)
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="direccion">Direccion:</label>
+        <input class="form-control" 
+          [class.is-invalid]="form.controls['direccion'].invalid && form.controls['direccion'].touched"
+          id="direccion" name="direccion" formControlName="direccion" />
+        <div *ngIf="form.controls['direccion'].invalid && (form.controls['direccion'].dirty || form.controls['direccion'].touched)"class="invalid-feedback">
+          Ingresar dirección del Domicilio
+        </div>
+      </div>
+
+      <div class="orientacion-horizontal">
+      <button class="botonRojo" (click)="volverALaCaja()">Regresar a la Caja</button>
+      <button type="submit">Crear</button>
+      </div>
+    </form>
+  </div>
+</div> 

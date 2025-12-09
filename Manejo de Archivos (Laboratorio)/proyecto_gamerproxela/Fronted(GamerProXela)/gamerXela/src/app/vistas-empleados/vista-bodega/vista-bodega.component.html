@@ -1,0 +1,81 @@
+<div class="contenedor-secciones">
+    <div class="panel-izquierdo">
+      <ul class="options-list">
+        <button class="boton-crear" (click)="verProductoNuevo()">Crear Producto</button>
+        <button class="boton-mandar" (click)="verIngresoProductos()">Ingresar Productos a Bodega</button>
+        <button class="boton-perfil" (click)="verPerfil()">Perfil Empleado</button>
+        <button class="boton-cerrar" (click)="cerrarSesion()">Cerrar Sesion</button> 
+      </ul>
+    </div>
+    <div class="panel-derecho">
+      <div *ngIf="!mostrarFormProducto" class="contenedor-general-derecha">
+        <h1>Lista de Productos a Ingresar</h1>
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>Codigo Producto</th>
+              <th>Nombre del Juego</th>
+              <th>Cantidad a Ingresar</th>
+              <th>Opción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of sales; let i = index">
+              <td><input id="codigoInput" type="number" [(ngModel)]="row.codigo" (input)="buscarProducto(i)" class="input-field"/></td>
+              <td><input id="nombreInput" type="text" [(ngModel)]="row.nombre" readonly class="input-field"/></td>
+              <td><input id="cantidadInput" type="number" [(ngModel)]="row.cantidad" class="input-field"/></td>
+              <td><button class="boton-celda" (click)="eliminarFila(i)">Eliminar</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="contenedor-botones">
+          <button class="boton-agregar" (click)="agregarFila()">Agregar Producto</button>
+          <button class="boton-mandar" (click)="ingresarProductos()">Ingresar Productos</button>
+        </div>
+      </div>
+      <div *ngIf="mostrarFormProducto" class="contenedor-producto">
+        <h2>Información de Producto</h2>
+        <form [formGroup]="formProducto" (ngSubmit)="guardarProducto()">
+
+          <div class="orientacion-horizontal">
+            <div class="form-group">
+              <label for="nombre">Nombre:</label>
+              <input class="nombre" [class.is-invalid]="formProducto.controls['nombre'].invalid && formProducto.controls['nombre'].touched" formControlName="nombre" />
+              <div *ngIf="formProducto.controls['nombre'].invalid && (formProducto.controls['nombre'].dirty || formProducto.controls['nombre'].touched)"class="invalid-feedback">
+                Descripcion
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="descripcion">Descripción:</label>
+            <textarea class="descripcion" [class.is-invalid]="formProducto.controls['descripcion'].invalid && formProducto.controls['descripcion'].touched" formControlName="descripcion"></textarea>
+            <div *ngIf="formProducto.controls['descripcion'].invalid && (formProducto.controls['descripcion'].dirty || formProducto.controls['descripcion'].touched)"class="invalid-feedback">
+              Ingresar dirección de Casa
+            </div>
+          </div>
+
+          <div class="orientacion-horizontal">
+            <div class="form-group">
+              <label for="categoria">Categoria:</label>
+              <input class="categoria" [class.is-invalid]="formProducto.controls['categoria'].invalid && formProducto.controls['categoria'].touched" formControlName="categoria" />
+              <div *ngIf="formProducto.controls['categoria'].invalid && (formProducto.controls['categoria'].dirty || formProducto.controls['categoria'].touched)"class="invalid-feedback">
+                Ingresar dirección de Casa
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="precio">Precio:</label>
+              <input class="precio" [class.is-invalid]="formProducto.controls['precio'].invalid && formProducto.controls['precio'].touched" formControlName="precio" />
+              <div *ngIf="formProducto.controls['precio'].invalid && (formProducto.controls['precio'].dirty || formProducto.controls['precio'].touched)"class="invalid-feedback">
+                Ingresar dirección de Casa
+              </div>
+            </div>
+          </div>
+          <div class="separacion-botones">
+            <button type="submit" class="boton-agregar">Crear Producto</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>

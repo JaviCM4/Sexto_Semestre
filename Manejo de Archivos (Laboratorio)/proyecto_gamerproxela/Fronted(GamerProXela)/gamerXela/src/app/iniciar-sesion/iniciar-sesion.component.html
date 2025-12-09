@@ -1,0 +1,27 @@
+<div class="contenedor">
+    <div class="login-form">
+        <h1>GamerProXela</h1><br>
+        <form [formGroup]="form" (ngSubmit)="iniciarSesion()">
+            <div class="form-group">
+                <label for="idEmpleado">Identificación</label>
+                <input class="form-control" 
+                    [class.is-invalid]="form.controls['idEmpleado'].invalid && form.controls['idEmpleado'].touched"
+                    id="idEmpleado" name="idEmpleado" formControlName="idEmpleado" />
+                <div *ngIf="form.controls['idEmpleado'].invalid && (form.controls['idEmpleado'].dirty || form.controls['idEmpleado'].touched)"class="invalid-feedback">
+                    Ingrese su Identificación
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="clave">Clave</label>
+                <input class="form-control"
+                    [class.is-invalid]="form.controls['clave'].invalid && form.controls['clave'].touched"
+                    type="clave" id="clave" name="clave" formControlName="clave" />
+                <div *ngIf="form.controls['clave'].invalid && (form.controls['clave'].dirty || form.controls['clave'].touched)" class="invalid-feedback">
+                    Ingrese su Clave
+                </div>
+            </div>
+            <button type="submit">Iniciar</button>
+        </form>
+    </div>
+</div>  

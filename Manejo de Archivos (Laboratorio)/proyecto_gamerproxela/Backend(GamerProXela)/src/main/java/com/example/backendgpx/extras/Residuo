@@ -1,0 +1,134 @@
+/* Datos del Empleado */
+
+    // Controller
+
+    @PutMapping
+    public void actualizarCliente(@RequestBody Empleado empleadoActualizado) {
+        this.empleadoService.actualizarEmpleado(empleadoActualizado);
+    }
+
+    @DeleteMapping("/{usuario}")
+    public void eliminarEmpleado(@PathVariable String usuario) {
+        this.empleadoService.eliminarEmpleado(usuario);
+    }
+
+    @GetMapping
+    public List<Empleado> obtenerListaEmpleados() {
+        return this.empleadoService.obtenerListaEmpleados();
+    }
+
+    // Service
+
+    @Autowired
+    public EmpleadoService(EmpleadoRepository empleadoRepository) {
+        this.empleadoRepository = empleadoRepository;
+    }
+
+    public void crearEmpleado(Empleado empleado) {
+        empleadoRepository.save(empleado);
+    }
+
+    public void actualizarEmpleado(Empleado empleado) {
+        empleadoRepository.save(empleado);
+    }
+
+    public void eliminarEmpleado(String usuario) {
+        empleadoRepository.deleteById(usuario);
+    }
+
+    public Optional<Empleado> obtenerEmpleadoPorUsuarioYContrasenia(String idEmpleado, String clave) {
+        return empleadoRepository.findByIdEmpleadoAndClave(idEmpleado, clave);
+    }
+
+    public List<Empleado> obtenerListaEmpleados() {
+        return empleadoRepository.findAll();
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    ----------------------------------------------------------------------------------------
+    Repository Empleado
+
+    @Query("SELECT e.idEmpleado AS idEmpleado, e.rol AS rol FROM Empleado e WHERE e.idEmpleado = :idEmpleado AND e.clave = :clave")
+    Optional<EmpleadoActivo> verificarEmpleadoRepository(@Param("idEmpleado") String idEmpleado, @Param("clave") String clave);
+    ----------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    CREATE OR REPLACE FUNCTION insertar_venta(
+        p_nit_cf INTEGER,
+        p_empleado_id VARCHAR,
+        p_descuento INTEGER,
+        p_fecha DATE,
+        p_productos producto_detalle[]
+    ) RETURNS VOID AS $$
+    DECLARE
+        v_no_venta INTEGER;
+    BEGIN
+        -- Iniciar la transacción
+        BEGIN
+            -- Insertar la venta en la tabla ventas y obtener el no_venta generado
+            INSERT INTO ventas (nit_cf, empleado_id, descuento, fecha)
+            VALUES (p_nit_cf, p_empleado_id, p_descuento, p_fecha)
+            RETURNING no_venta INTO v_no_venta;
+
+            -- Insertar cada detalle de producto en la tabla detalles
+            INSERT INTO detalles (no_venta, codigo_producto, precio, cantidad)
+            SELECT v_no_venta,
+                   (pd).codigo_producto,
+                   (pd).precio,
+                   (pd).cantidad
+            FROM unnest(p_productos) AS pd;
+
+            -- Confirmar la transacción si todo fue exitoso
+            COMMIT;
+        EXCEPTION
+            WHEN OTHERS THEN
+                -- Manejo de excepciones: revertir la transacción en caso de error
+                ROLLBACK;
+                RAISE;
+        END;
+    END;
+    $$ LANGUAGE plpgsql;

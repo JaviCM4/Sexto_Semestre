@@ -1,0 +1,88 @@
+<div class="contenedor">
+  <div class="login-form">
+    <h1>Ingresar Empleado</h1><br>
+    <form [formGroup]="form" (ngSubmit)="crearEmpleado()">
+      
+      <div class="form-group">
+        <label for="nombres">Nombres:</label>
+        <input class="form-control" 
+          [class.is-invalid]="form.controls['nombres'].invalid && form.controls['nombres'].touched"
+          id="nombres" name="nombres" formControlName="nombres" />
+        <div *ngIf="form.controls['nombres'].invalid && (form.controls['nombres'].dirty || form.controls['nombres'].touched)"class="invalid-feedback">
+          Ingresar Nombres
+        </div>
+      </div>
+    
+      <div class="form-group">
+        <label for="apellidos">Apellidos</label>
+        <input class="form-control" 
+          [class.is-invalid]="form.controls['apellidos'].invalid && form.controls['apellidos'].touched"
+          id="apellidos" name="apellidos" formControlName="apellidos" />
+        <div *ngIf="form.controls['apellidos'].invalid && (form.controls['apellidos'].dirty || form.controls['apellidos'].touched)"class="invalid-feedback">
+          Ingresar Apellidos
+        </div>
+      </div>
+
+      <div class="orientacion-horizontal">
+        <div class="form-group">
+          <label for="rol">Cargo:</label>
+          <select class="form-control" [class.is-invalid]="form.controls['rol'].invalid && form.controls['rol'].touched" id="rol" formControlName="rol">
+            <option value=2>Caja</option>
+            <option value=3>Inventario</option>
+            <option value=4>Bodega</option>
+          </select>
+          <div *ngIf="form.controls['rol'].invalid && (form.controls['rol'].dirty || form.controls['rol'].touched)" class="invalid-feedback">
+            Seleccionar un Cargo
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="sucursal">Sucursal de Trabajo:</label>
+          <select class="form-control" [class.is-invalid]="form.controls['sucursal'].invalid && form.controls['sucursal'].touched" id="sucursal" formControlName="sucursal">
+            <option value=1>Parque</option>
+            <option value=2>Centro 1</option>
+            <option value=3>Centro 2</option>
+          </select>
+          <div *ngIf="form.controls['sucursal'].invalid && (form.controls['sucursal'].dirty || form.controls['sucursal'].touched)" class="invalid-feedback">
+            Seleccionar un Cargo
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="correo">Correo:</label>
+        <input class="form-control" 
+          [class.is-invalid]="form.controls['correo'].invalid && form.controls['correo'].touched"
+          id="correo" name="correo" formControlName="correo" />
+        <div *ngIf="form.controls['correo'].invalid && (form.controls['correo'].dirty || form.controls['correo'].touched)"class="invalid-feedback">
+          Ingresar Correo Electrónico
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="telefono">Telefono:</label>
+        <input class="form-control" 
+          [class.is-invalid]="form.controls['telefono'].invalid && form.controls['telefono'].touched"
+          id="telefono" name="telefono" formControlName="telefono" />
+        <div *ngIf="form.controls['telefono'].invalid && (form.controls['telefono'].dirty || form.controls['telefono'].touched)"class="invalid-feedback">
+          Ingresar Número de Teléfono (8 Digitos)
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="direccion">Direccion:</label>
+        <input class="form-control" 
+          [class.is-invalid]="form.controls['direccion'].invalid && form.controls['direccion'].touched"
+          id="direccion" name="direccion" formControlName="direccion" />
+        <div *ngIf="form.controls['direccion'].invalid && (form.controls['direccion'].dirty || form.controls['direccion'].touched)"class="invalid-feedback">
+          Ingresar dirección del Domicilio
+        </div>
+      </div>
+
+      <div class="orientacion-horizontal">
+        <button class="botonRojo" (click)="volverALaCaja()">Regresar Inicio</button>
+        <button type="submit">Crear</button>
+      </div>
+    </form>
+  </div>
+</div> 

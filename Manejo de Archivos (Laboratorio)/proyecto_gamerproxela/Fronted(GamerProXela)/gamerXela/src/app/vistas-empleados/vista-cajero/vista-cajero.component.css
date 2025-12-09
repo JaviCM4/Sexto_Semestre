@@ -1,0 +1,201 @@
+/* Estilos Secciones */
+.contenedor-secciones {
+  display: flex;
+  min-height: 642px;
+}
+.panel-izquierdo {
+  width: 20%;
+  padding: 30px;
+  border: 2px solid #000;
+  background: url('src/app/imgs/menu_fondo.jpg'); 
+}
+.panel-derecho {
+  width: 80%;
+  padding: 40px;
+  background-color: #f5f252;
+}
+  
+
+  
+/* Estilo de la Tabla */
+.estilo-tabla {
+  width: 100%;
+  text-align: center;
+  border-collapse: collapse;
+}
+.estilo-tabla th, .estilo-tabla td {
+  padding: 10px;
+  font-weight: bold;
+  text-align: center;
+  background-color: #f4f4f4;
+  border: 2px solid #000;
+}
+.estilo-tabla th {
+  background-color: #007bff;
+}
+ 
+
+
+/* Estilo de los Inputs */
+.estilo-input {
+  padding: 8px;
+  box-sizing: border-box;
+  border: 1px solid #353434;
+  border-radius: 4px;
+}
+#codigoInput {
+  width: 70px;
+}
+#nombreInput {
+  width: 300px;
+}
+#precioInput {
+  width: 70px;
+}
+#cantidadInput {
+  width: 70px;
+}
+#totalInput {
+  width: 70px;
+}    
+
+
+
+/* Form Cliente */
+form {
+  width: 500px;
+  padding: 20px;
+  display: flex;
+  border-radius: 10px;
+  flex-direction: column;
+  border: 1px solid #000;
+  background-color: #ffffff;
+}
+.form-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: 'Roboto', sans-serif;
+  color: #555;
+  font-size: 0.9rem;
+}
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #000;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 16px;
+  background-color: #9e9c9c;
+}
+.form-group input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+  outline: none;
+}
+  
+
+
+/* Estilo Información de los Puntos Cliente */
+.contenedor-info-cliente {
+  background-color: #c0a4a4;
+  margin-right: 45%;
+  padding: 10px;
+}
+  
+  
+  
+/* Estilo de los Botones */
+.contenedor-botones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+button {
+  width: 100%;
+  border: none;
+  color: rgb(0, 0, 0);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.50rem;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  border: 2px solid #000;
+  font-family: 'Roboto', sans-serif;
+}
+.botones-derechos {
+  display: flex;
+  gap: 10px;
+}
+.boton-verde {
+  width: 20%;
+  background-color: #28a745; 
+  margin-top: 20px;
+  color: #000;
+}
+.boton-verde:hover {
+  background-color: #048820;
+}
+.boton-rojo {
+  color: #ffffff;
+  background-color: #ff0000;
+}
+.boton-rojo:hover {
+  background-color: #df0f0f;
+}
+.boton-azul {
+  color: #ffffff;
+  background-color: #2953dd;
+}
+.boton-azul:hover {
+  background-color: #2469cf;
+}
+.boton-celda {
+  border: none;
+  color: white;
+  cursor: pointer;
+  margin-bottom: 0px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background-color: #ff0000;
+}
+.boton-celda:hover {
+  background-color: #df0f0f;
+}
+.boton-perfil {
+  background-color: #23ac11;
+}
+.boton-perfil:hover {
+  background-color: #146d0c;
+}
+
+
+
+/*Menu*/
+.options-list {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+.options-list li {
+  margin-bottom: 10px;
+}
+.options-list a {
+  color: #fff;
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 5px;
+  display: inline-block;
+  text-decoration: none;
+  border: 2px solid #000;
+  background-color: #007bff;
+  transition: background-color 0.3s ease;
+}
+.options-list a:hover {
+  background-color: #0056b3;
+}

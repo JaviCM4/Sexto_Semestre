@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  backend:
+    image: backend-spring
+    build:
+      context: ./Backend_grafiles
+    ports:
+      - "8080:8080"
+    volumes:
+      - C:/Users/DELL/OneDrive/Documentos/CUNOC/Sexto_Semestre_2024/Manejo de Archivos (Laboratorio)/proyecto_grafiles/imagenes_backend:/app/images  # Monta el directorio de imágenes
+      - backend_data:/app/data
+
+  mongodb:
+    image: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+  fronted:
+    image: fronted-angular
+    build:
+      context: ./Fronted_grafiles
+    ports:
+      - "4200:4200"
+
+volumes:
+  mongodb_data:
+  backend_data:

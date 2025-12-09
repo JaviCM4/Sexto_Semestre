@@ -1,0 +1,215 @@
+<div class="contenedor-secciones">
+    <div class="panel-izquierdo">
+        <ul class="options-list">
+          <button class="boton-crear" (click)="crearEmpleado()">Crear Empleado</button>
+          <button class="boton-opcion" (click)="mostrarListaDescuentosPorPeriodo()">Descuentos por Periodos</button>
+          <button class="boton-opcion" (click)="mostrarListaDeVentasMasGrandesPorPeriodo()">Mayores Ventas</button>
+          <button class="boton-opcion" (click)="mostraListaDeSucursales()">Top Surcusales</button>
+          <button class="boton-opcion" (click)="mostrarListaDeProductosMasVendidos()">Top Productos Vendidos</button>
+          <button class="boton-opcion" (click)="mostrarListaDeClientesFrecuentes()">Top Clientes Frecuentes</button>
+          <button class="boton-perfil" (click)="verPerfil()">Perfil Empleado</button>
+          <button class="boton-cerrar" (click)="cerrarSesion()">Cerrar Sesion</button> 
+        </ul>
+    </div>
+    <div class="panel-derecho">
+      <div *ngIf="mostrarDescuentos">
+        <div *ngIf="!mostrarDetalleDescuento" class="tabla-clientes-periodo">
+          <h1>Descuentos Aplicados por Fecha</h1>
+          <div class="orientacion-horizontal">
+            <div class="orientacion-vertical">
+              <h3>Fecha Inicio</h3>
+              <input [(ngModel)]="fechaInicio" type="date">
+            </div>
+            <div class="orientacion-vertical">
+              <h3>Fecha Final</h3>
+              <input [(ngModel)]="fechaFinal" type="date">
+            </div>
+          </div>
+          <button class="boton-buscar" (click)="buscarDescuentoPorPeriodo()">Buscar</button>
+          <table class="estilo-tabla">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nit</th>
+                <th>Nombre Cliente</th>
+                <th>Descuento</th>
+                <th>Subtotal</th>
+                <th>Total a Pagar</th>
+                <th>Opción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of listaDescuentoPeriodo; let i = index">
+                <td>{{i+1}}</td>
+                <td><input id="nitClienteInput" type="text" [(ngModel)]="row.nit" readonly class="estilo-input"/></td>
+                <td><input id="nombreClienteInput" type="text" [(ngModel)]="row.nombre" readonly class="estilo-input"/></td>
+                <td><input id="montoClienteInput" type="text" [(ngModel)]="row.descuento" readonly class="estilo-input"/></td>
+                <td><input id="montoClienteInput" type="text" [(ngModel)]="row.montoS" readonly class="estilo-input"/></td>
+                <td><input id="montoClienteInput" type="text" [(ngModel)]="row.montoC" readonly class="estilo-input"/></td>
+                <td><button class="boton-detalle" (click)="detalleDescuentoFila(i)">Detalle</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div *ngIf="mostrarDetalleDescuento" class="tabla-clientes-periodo">
+          <h1>{{titulo}}</h1>
+          <table class="estilo-tabla">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nombre Producto</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of listaDetalleDescuento; let i = index">
+                <td>{{i+1}}</td>
+                <td><input id="nombreProductoInput1" type="text" [(ngModel)]="row.nombre" readonly class="estilo-input"/></td>
+                <td><input type="text" [(ngModel)]="row.precio" readonly class="estilo-input"/></td>
+                <td><input type="text" [(ngModel)]="row.cantidad" readonly class="estilo-input"/></td>
+              </tr>
+            </tbody>
+          </table>
+          <button class="boton-regresar" (click)="ocultarDetalleDescuento()">Regresar</button>
+        </div>
+      </div>
+
+
+      <div *ngIf="mostrarMayoresVentas">
+        <div *ngIf="!mostrarDetalle" class="tabla-clientes-periodo">
+          <h1>Top 10 Ventas más grandes por Fecha</h1>
+          <div class="orientacion-horizontal">
+            <div class="orientacion-vertical">
+              <h3>Fecha Inicio</h3>
+              <input [(ngModel)]="fechaInicio" type="date">
+            </div>
+            <div class="orientacion-vertical">
+              <h3>Fecha Final</h3>
+              <input [(ngModel)]="fechaFinal" type="date">
+            </div>
+          </div>
+          <button class="boton-buscar" (click)="buscarVentasPorPeriodo()">Buscar</button>
+          <table class="estilo-tabla">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nit</th>
+                <th>Nombre Cliente</th>
+                <th>Descuento</th>
+                <th>Subtotal</th>
+                <th>Total a Pagar</th>
+                <th>Opción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of listaVentasPeriodo; let i = index">
+                <td>{{i+1}}</td>
+                <td><input id="nitClienteInput" type="text" [(ngModel)]="row.nit" readonly class="estilo-input"/></td>
+                <td><input id="nombreClienteInput" type="text" [(ngModel)]="row.nombre" readonly class="estilo-input"/></td>
+                <td><input id="montoClienteInput" type="text" [(ngModel)]="row.descuento" readonly class="estilo-input"/></td>
+                <td><input id="montoClienteInput" type="text" [(ngModel)]="row.montoS" readonly class="estilo-input"/></td>
+                <td><input id="montoClienteInput" type="text" [(ngModel)]="row.montoC" readonly class="estilo-input"/></td>
+                <td><button class="boton-detalle" (click)="detalleFila(i)">Detalle</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div *ngIf="mostrarDetalle" class="tabla-clientes-periodo">
+          <h1>{{titulo}}</h1>
+          <table class="estilo-tabla">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nombre Producto</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of listaDetalleVenta; let i = index">
+                <td>{{i+1}}</td>
+                <td><input id="nombreProductoInput1" type="text" [(ngModel)]="row.nombre" readonly class="estilo-input"/></td>
+                <td><input type="text" [(ngModel)]="row.precio" readonly class="estilo-input"/></td>
+                <td><input type="text" [(ngModel)]="row.cantidad" readonly class="estilo-input"/></td>
+              </tr>
+            </tbody>
+          </table>
+          <button class="boton-regresar" (click)="ocultarDetalle()">Regresar</button>
+        </div>
+      </div>
+      <div *ngIf="mostrarSucursales" class="tabla-sucursales">
+        <h1>Top 2 Sucursales con Mayores Ingresos</h1>
+        <table class="estilo-tabla">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nombre Surcursal</th>
+              <th>Teléfono</th>
+              <th>Dirección</th>
+              <th>Descuento Total</th>
+              <th>Total con Descuento</th>
+              <th>Total sin Descuento</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of listaSurcusales; let i = index">
+              <td>{{i+1}}</td>
+              <td><input id="nombreSucursalInput" type="text" [(ngModel)]="row.nombre" readonly class="estilo-input"/></td>
+              <td><input id="telefonoSucursalInput" type="text" [(ngModel)]="row.telefono" readonly class="estilo-input"/></td>
+              <td><input id="direccionSucursalInput" type="text" [(ngModel)]="row.direccion" readonly class="estilo-input"/></td>
+              <td><input id="montoSucursalInput" type="text" [(ngModel)]="row.descuento" readonly class="estilo-input"/></td>
+              <td><input id="montoSucursalInput" type="text" [(ngModel)]="row.montoC" readonly class="estilo-input"/></td>
+              <td><input id="montoSucursalInput" type="text" [(ngModel)]="row.montoS" readonly class="estilo-input"/></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div *ngIf="mostrarProductos" class="tabla-productos">
+        <h1>Top 10 Productos más Vendidos</h1>
+        <table class="estilo-tabla">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Codigo</th>
+              <th>Nombre del Producto</th>
+              <th>Unidades Vendidas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of listaProductos; let i = index">
+              <td>{{i+1}}</td>
+              <td><input id="codigoProductoInput" type="text" [(ngModel)]="row.codigo" readonly class="estilo-input"/></td>
+              <td><input id="nombreProductoInput" type="text" [(ngModel)]="row.nombre" readonly class="estilo-input"/></td>
+              <td><input id="totalProductoInput" type="text" [(ngModel)]="row.total" readonly class="estilo-input"/></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div *ngIf="mostrarClientes" class="tabla-clientes">
+        <h1>Top 10 Clientes que más Dinero han Gastado</h1>
+        <table class="estilo-tabla">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nit</th>
+              <th>Nombre Cliente</th>
+              <th>Descuento Totales</th>
+              <th>Total con Descuento</th>
+              <th>Total sin Descuento</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of listaClientes; let i = index">
+              <td>{{i+1}}</td>
+              <td><input id="nitClienteInput" type="text" [(ngModel)]="row.nit" readonly class="estilo-input"/></td>
+              <td><input id="nombreClienteInput" type="text" [(ngModel)]="row.nombre" readonly class="estilo-input"/></td>
+              <td><input id="montoClienteInput" type="text" [(ngModel)]="row.descuento" readonly class="estilo-input"/></td>
+              <td><input id="montoClienteInput" type="text" [(ngModel)]="row.montoC" readonly class="estilo-input"/></td>
+              <td><input id="montoClienteInput" type="text" [(ngModel)]="row.montoS" readonly class="estilo-input"/></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+</div>

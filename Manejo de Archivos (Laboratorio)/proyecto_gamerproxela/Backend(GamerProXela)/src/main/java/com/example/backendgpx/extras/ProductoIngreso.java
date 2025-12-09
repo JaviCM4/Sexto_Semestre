@@ -1,0 +1,14 @@
+package com.example.backendgpx.extras;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class ProductoIngreso {
+
+    private int codigo;
+    private int cantidad;
+}

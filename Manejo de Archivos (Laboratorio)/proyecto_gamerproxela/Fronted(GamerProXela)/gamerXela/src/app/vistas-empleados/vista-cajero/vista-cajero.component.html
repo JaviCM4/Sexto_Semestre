@@ -1,0 +1,117 @@
+<div class="contenedor-secciones">
+  <div class="panel-izquierdo">
+    <ul class="options-list">
+      <button class="boton-azul" (click)="crear()">Crear Usuario</button>
+      <button class="boton-azul" (click)="actualizar()">Actualizar Usuario</button>
+      <button class="boton-perfil" (click)="verPerfil()">Perfil Empleado</button>
+      <button class="boton-rojo" (click)="cerrarSesion()">Cerrar Sesion</button> 
+    </ul>
+  </div>
+  <div class="panel-derecho">
+    <div class="container">
+      <form [formGroup]="formCliente">
+        <h1>Datos Personales</h1>
+        <div class="form-group">
+          <label for="nombre">Nombre de Facturación:</label>
+          <input id="nombre" [class.is-invalid]="formCliente.controls['nombre'].invalid && formCliente.controls['nombre'].touched" formControlName="nombre"/>
+          <div *ngIf="formCliente.controls['nombre'].invalid && (formCliente.controls['nombre'].dirty || formCliente.controls['nombre'].touched)"class="invalid-feedback">
+            Ingresar Nombre de Cliente
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="nit">Nit/CF:</label>
+          <input id="nit" [class.is-invalid]="formCliente.controls['nit'].invalid && formCliente.controls['nit'].touched" formControlName="nit"/>
+          <div *ngIf="formCliente.controls['nit'].invalid && (formCliente.controls['nit'].dirty || formCliente.controls['nit'].touched)"class="invalid-feedback">
+            Ingresar Nit ó Consumido Final(CF)
+          </div>
+        </div>
+      </form>
+      <hr>  
+      <h1>Lista de Compras</h1>
+      <table class="estilo-tabla">
+        <thead>
+          <tr>
+            <th>Codigo</th>
+            <th>Nombre del Juego</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Total</th>
+            <th>Boton</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of sales; let i = index">
+            <td><input id="codigoInput" type="number" [(ngModel)]="row.codigo" min="1" (input)="buscarProducto(i)" class="estilo-input"/></td>
+            <td><input id="nombreInput" type="text" [(ngModel)]="row.nombre" readonly class="estilo-input"/></td>
+            <td><input id="precioInput" type="number" [(ngModel)]="row.precio" readonly class="estilo-input"/></td>
+            <td><input id="cantidadInput" type="number" [(ngModel)]="row.cantidad" min="0" (input)="calcularProducto(i)" class="estilo-input"/></td>
+            <td><input id="totalInput" type="text" [value]="row.total | number: '1.2-2'" readonly class="estilo-input"/></td>
+            <td><button class="boton-celda" (click)="eliminarFila(i)">Eliminar</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <button class="boton-verde" (click)="agregarFila()">Agregar Producto</button>
+      <!-- Aqui empezamos a evaluar Condicionales de Respuesta -->
+      <div *ngIf="visualizarPreguntaDescuento">
+        <div class="contenedor-info-cliente">
+          <hr>
+          <h2>El Cliente cuenta con Q.{{puntosCliente}}.00 en su Tarjeta.</h2>
+          <h2>¿Desea aplicarlo a su Comprar?</h2>
+          <div class="botones-derechos">
+            <button class="boton-azul" (click)="aplicarDescuento()">Aceptar</button>
+            <button class="boton-rojo" (click)="cerrarConsulta()">Rechazar</button>
+          </div>
+          <hr>
+        </div>
+      </div>
+      <div *ngIf="visualizarPreguntaTarjeta">
+        <div class="contenedor-info-cliente">
+          <hr>
+          <h2>El Cliente ( {{nitCliente}} ) puede Mejorar su Tarjeta Actual {{tipoTarjeta}}</h2>
+          <h2>{{mensaje}}</h2>
+          <h2>¿Aplicar?</h2>
+          <div class="botones-derechos">
+            <button class="boton-azul" (click)="aplicarSubidaDeTarjeta()">Aceptar</button>
+            <button class="boton-rojo" (click)="cerrarConsultaTarjeta()">Rechazar</button>
+          </div>
+          <hr>
+        </div>
+      </div>
+      <div *ngIf="visualizarFormAdmin">
+        <h2>Ingreso del Datos del Administrador</h2>
+          <form [formGroup]="formAdmin" (ngSubmit)="verificarAdminEIncrementarTarjeta()">
+            <div class="form-group">
+              <div class="orientacion-horizontal">
+                <div class="orientacion-vertical">
+                  <label for="idEmpleado">Identificación:</label>
+                  <input id="idEmpleado" formControlName="idEmpleado" type="text"/>
+                </div>
+                <div class="orientacion-vertical">
+                  <label for="clave">Contraseña:</label>
+                  <input id="clave" formControlName="clave" type="password"/>
+                </div>
+              </div>
+            </div>
+            <button class="boton-azul" type="submit">Autorizar Tarjeta</button>
+          </form>
+      </div>
+      <div *ngIf="mostrarAlertaNitNoIngresado" class="alert alert-danger" role="alert">
+        <strong>Error:</strong> No hay un Número de Nit para Consultar.
+      </div>
+      <div *ngIf="mostrarAlertaPuntosInsuficientes" class="alert alert-danger" role="alert">
+        <strong>Error:</strong> El Cliente no tiene puntos para Canjear.
+      </div>
+      <div *ngIf="mostrarAlertaNitIncorrecto" class="alert alert-danger" role="alert">
+        <strong>Error:</strong> El Nit Incorrecto, Cliente no Encontrado.
+      </div>
+      <!-- Aquí terminamos de evaluar Condicionales de Respuesta -->
+      <div class="contenedor-botones">
+        <h1>Total: Q.{{ obtenerTotalAPagar() }}.00</h1>
+        <div class="botones-derechos">
+          <button class="boton-azul"  [disabled]="permitirDescuento" (click)="verificarDescuento()">Descuento</button>
+          <button class="boton-rojo" (click)="pagar()">Pagar</button> 
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

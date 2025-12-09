@@ -1,0 +1,141 @@
+<div class="contenedor-secciones">
+  <div class="panel-izquierdo">
+      <!--Buscar Cliente por el Nit por Medio de un Form-->
+      <div id="nitPanel" class="fondo-panel">
+        <form [formGroup]="formNit" (ngSubmit)="buscarClientePorNit()">
+          <div class="datos-nit">
+            <div id="entradaNit" class="form-group">
+              <label for="nit">Ingrese el Nit</label>
+              <input class="form-control" [class.is-invalid]="formNit.controls['nit'].invalid && formNit.controls['nit'].touched"id="nit" name="nit" formControlName="nit"/>
+              <div *ngIf="formNit.controls['nit'].invalid && (formNit.controls['nit'].dirty || formNit.controls['nit'].touched)"class="invalid-feedback">
+                Debe Ingresar el Nit del Cliente
+              </div>
+            </div> 
+            <button id="botonBuscar" type="submit">Buscar</button>
+          </div>
+        </form>
+      </div>
+      <div id="tarjetaPanel" class="fondo-panel">
+        <div *ngIf="!mostrarFormAdmin" class="form-group">
+          <h2>Datos de la Tarjeta</h2>
+          <div class="orientacion-horizontal">
+            <div class="orientacion-vertical">
+              <label>Tipo de Membresia</label>
+              <input id="tipo" type="text" value={{tipos}} readonly/>
+            </div>
+            <div class="orientacion-vertical">
+              <label>Puntos</label>
+              <input id="puntos" type="text" value={{puntos}} readonly/>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="mostrarFormAdmin">
+          <h2>Ingreso del Datos del Administrador</h2>
+          <form [formGroup]="formAdmin" (ngSubmit)="verificarAdminEIncrementarTarjeta()">
+            <div class="form-group">
+              <div class="orientacion-horizontal">
+                <div class="orientacion-vertical">
+                  <label for="idEmpleado">Identificación:</label>
+                  <input id="idEmpleado" formControlName="idEmpleado" type="text"/>
+                </div>
+                <div class="orientacion-vertical">
+                  <label for="clave">Contraseña:</label>
+                  <input id="clave" formControlName="clave" type="password"/>
+                </div>
+              </div>
+            </div>
+            <button type="submit">Autorizar Tarjeta</button>
+          </form>
+        </div>
+        <div *ngIf="!mostrarFormAdmin" class="orientacion-horizontal">
+          <button class="botonRojo" (click)="volverALaCaja()">Regresar a la Caja</button>
+          <button *ngIf="mostrarBoton" (click)="solicitarAutorizacion()">Solicitar Tarjeta</button>
+        </div>
+      </div>
+  </div>
+  <div class="panel-derecho">
+    <!--Buscar Cliente por el Nit por Medio de un Form-->
+    <div id="scrollpanel" class="login-form">
+      <h1>Datos Cliente</h1>
+      <form [formGroup]="formDatosActualizados" (ngSubmit)="pedirAutorizacionAdmin()">
+
+        <div class="form-group">
+          <label for="nombres">Nombre:</label>
+          <input class="form-control" 
+            [class.is-invalid]="formDatosActualizados.controls['nombres'].invalid && formDatosActualizados.controls['nombres'].touched"
+            id="nombres" name="nombres" formControlName="nombres" />
+          <div *ngIf="formDatosActualizados.controls['nombres'].invalid && (formDatosActualizados.controls['nombres'].dirty || formDatosActualizados.controls['nombres'].touched)"class="invalid-feedback">
+            Ingresa Nombres
+          </div>
+        </div>
+  
+        <div class="form-group">
+          <label for="apellidos">Apellidos:</label>
+          <input class="form-control" 
+            [class.is-invalid]="formDatosActualizados.controls['apellidos'].invalid && formDatosActualizados.controls['apellidos'].touched"
+            id="apellidos" name="apellidos" formControlName="apellidos" />
+          <div *ngIf="formDatosActualizados.controls['apellidos'].invalid && (formDatosActualizados.controls['apellidos'].dirty || formDatosActualizados.controls['apellidos'].touched)"class="invalid-feedback">
+            Ingresa Apellidos
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="correo">Correo:</label>
+          <input class="form-control" 
+            [class.is-invalid]="formDatosActualizados.controls['correo'].invalid && formDatosActualizados.controls['correo'].touched"
+            id="correo" name="correo" formControlName="correo" />
+          <div *ngIf="formDatosActualizados.controls['correo'].invalid && (formDatosActualizados.controls['correo'].dirty || formDatosActualizados.controls['correo'].touched)"class="invalid-feedback">
+            Ingresar Correo Electrónico
+          </div>
+        </div>
+  
+        <div class="form-group">
+          <label for="telefono">Teléfono:</label>
+          <input class="form-control" 
+            [class.is-invalid]="formDatosActualizados.controls['telefono'].invalid && formDatosActualizados.controls['telefono'].touched"
+            id="telefono" name="telefono" formControlName="telefono" />
+          <div *ngIf="formDatosActualizados.controls['telefono'].invalid && (formDatosActualizados.controls['telefono'].dirty || formDatosActualizados.controls['telefono'].touched)"class="invalid-feedback">
+            Ingresar Número de Teléfono (8 digitos)
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="direccion">Dirección:</label>
+          <input class="form-control" 
+            [class.is-invalid]="formDatosActualizados.controls['direccion'].invalid && formDatosActualizados.controls['direccion'].touched"
+            id="direccion" name="direccion" formControlName="direccion" />
+          <div *ngIf="formDatosActualizados.controls['direccion'].invalid && (formDatosActualizados.controls['direccion'].dirty || formDatosActualizados.controls['direccion'].touched)"class="invalid-feedback">
+            Ingresar dirección de Casa
+          </div>
+        </div>
+
+        <div *ngIf="!mostrarFormAdmin2">
+          <button type="submit">Perdir Autorización</button>
+        </div>
+
+        <!-- Form del Administrador General -->
+        <div *ngIf="mostrarFormAdmin2">
+          <hr>
+          <h2>Ingreso del Datos del Administrador</h2>
+          <form [formGroup]="formAdmin2" (ngSubmit)="actualizarCliente()">
+            <div class="form-group">
+              <div class="orientacion-horizontal">
+                <div class="orientacion-vertical">
+                  <label for="idEmpleado">Identificación:</label>
+                  <input id="idEmpleado" formControlName="idEmpleado" type="text"/>
+                </div>
+                <div class="orientacion-vertical">
+                  <label for="clave">Contraseña:</label>
+                  <input id="clave" formControlName="clave" type="password"/>
+                </div>
+              </div>
+            </div>
+            <button type="submit">Actualizar</button>
+          </form>
+        </div>
+        <!-- Form del Administrador General -->
+
+      </form>
+    </div>
+  </div>
+</div> 
